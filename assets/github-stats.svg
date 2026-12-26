@@ -41,7 +41,7 @@
     <circle cx="8" cy="8" r="6" stroke="#2dd4bf" stroke-width="1.4" fill="none"/>
     <circle cx="8" cy="8" r="1" fill="#2dd4bf"/>
     <text x="25" y="12" class="stat">Total Issues:</text>
-    <text x="215" y="12" class="stat bold">4</text>
+    <text x="215" y="12" class="stat bold">5</text>
   </g>
 
   <!-- Contributed to -->
