@@ -6,6 +6,7 @@ import html
 import json
 import os
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -262,19 +263,18 @@ def render_hero_svg(stats: dict) -> str:
     total_contrib = f"{stats['total_contributions']:,}"
 
     index_text = f"{repos} repos · {total_contrib} contribs"
-    cursor_x = 64 + round(len(index_text) * 6.95) + 5
+    cursor_x = 58 + round(len(index_text) * 6.35) + 6
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="990" height="216" viewBox="0 0 990 216" fill="none" role="img" aria-label="{name} (@{login})">
   <style>
-    .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
-    .mono {{ font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }}
-    .eyebrow {{ font-size: 10.5px; font-weight: 600; letter-spacing: 1.5px; }}
-    .title {{ font-size: 34px; font-weight: 700; letter-spacing: -0.9px; fill: #f0f6fc; }}
+    .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }}
+    .eyebrow {{ font-size: 11px; font-weight: 600; letter-spacing: 0.7px; }}
+    .title {{ font-size: 32px; font-weight: 700; letter-spacing: -0.4px; fill: #f0f6fc; }}
     .subtitle {{ font-size: 14.5px; font-weight: 400; fill: #8b949e; }}
-    .stack {{ font-size: 11.5px; font-weight: 500; fill: #c9d1d9; }}
-    .kv-k {{ font-size: 11.5px; fill: #6e7681; }}
-    .kv-v {{ font-size: 11.5px; fill: #c9d1d9; }}
-    .foot {{ font-size: 11px; fill: #7d8590; }}
+    .stack {{ font-size: 12.5px; font-weight: 500; fill: #c9d1d9; }}
+    .kv-k {{ font-size: 11.5px; font-weight: 500; fill: #6e7681; }}
+    .kv-v {{ font-size: 12px; font-weight: 500; fill: #c9d1d9; }}
+    .foot {{ font-size: 12px; font-weight: 400; fill: #8b949e; }}
     @keyframes pulse {{
       0%, 100% {{ opacity: 1; }}
       50% {{ opacity: 0.3; }}
@@ -302,12 +302,12 @@ def render_hero_svg(stats: dict) -> str:
 
   <!-- Top editorial bar -->
   <line x1="1" y1="42" x2="989" y2="42" stroke="#21262d"/>
-  <text x="28" y="25.5" class="mono eyebrow">
-    <tspan fill="#2dd4bf">00</tspan><tspan fill="#484f58"> // </tspan><tspan fill="#8b949e">ENGINEER PROFILE</tspan>
+  <text x="28" y="25.5" class="sans eyebrow">
+    <tspan fill="#2dd4bf">00</tspan><tspan fill="#484f58">  /  </tspan><tspan fill="#8b949e">ENGINEER PROFILE</tspan>
   </text>
 
   <g transform="translate(962, 25.5)">
-    <text x="-14" y="0" text-anchor="end" class="mono eyebrow" fill="#8b949e">@{login} · BHOPAL, IN</text>
+    <text x="-14" y="0" text-anchor="end" class="sans eyebrow" fill="#8b949e">@{login} · BHOPAL, IN</text>
     <circle cx="-3" cy="-3.5" r="3" fill="#2dd4bf" class="live-dot"/>
   </g>
 
@@ -315,37 +315,37 @@ def render_hero_svg(stats: dict) -> str:
   <text x="28" y="92" class="sans title">{name}</text>
   <text x="28" y="119" class="sans subtitle">Building full-stack systems, developer tooling &amp; workflow automation.</text>
 
-  <text x="28" y="151" class="mono stack">
-    <tspan fill="#e6edf3">TypeScript</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Next.js</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Node.js</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">PostgreSQL</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Redis</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Python</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Linux</tspan>
+  <text x="28" y="151" class="sans stack">
+    <tspan fill="#e6edf3">TypeScript</tspan><tspan fill="#484f58">  ·  </tspan><tspan fill="#e6edf3">Next.js</tspan><tspan fill="#484f58">  ·  </tspan><tspan fill="#e6edf3">Node.js</tspan><tspan fill="#484f58">  ·  </tspan><tspan fill="#e6edf3">PostgreSQL</tspan><tspan fill="#484f58">  ·  </tspan><tspan fill="#e6edf3">Redis</tspan><tspan fill="#484f58">  ·  </tspan><tspan fill="#e6edf3">Python</tspan><tspan fill="#484f58">  ·  </tspan><tspan fill="#e6edf3">Linux</tspan>
   </text>
 
   <!-- Vertical separator -->
   <line x1="628" y1="58" x2="628" y2="158" stroke="#21262d"/>
 
-  <!-- Right terminal spec block -->
+  <!-- Right spec block -->
   <g transform="translate(654, 78)">
-    <text x="0" y="0" class="mono kv-k">edu</text>
-    <text x="64" y="0" class="mono kv-v">B.Tech CSE · VIT Bhopal '27</text>
+    <text x="0" y="0" class="sans kv-k">edu</text>
+    <text x="58" y="0" class="sans kv-v">B.Tech CSE · VIT Bhopal '27</text>
 
-    <text x="0" y="23" class="mono kv-k">env</text>
-    <text x="64" y="23" class="mono kv-v">Win11 + WSL2 · Neovim</text>
+    <text x="0" y="23" class="sans kv-k">env</text>
+    <text x="58" y="23" class="sans kv-v">Win11 + WSL2 · Neovim</text>
 
-    <text x="0" y="46" class="mono kv-k">infra</text>
-    <text x="64" y="46" class="mono kv-v">BullMQ · Docker · GraphQL</text>
+    <text x="0" y="46" class="sans kv-k">infra</text>
+    <text x="58" y="46" class="sans kv-v">BullMQ · Docker · GraphQL</text>
 
-    <text x="0" y="69" class="mono kv-k">index</text>
-    <text x="64" y="69" class="mono kv-v">
+    <text x="0" y="69" class="sans kv-k">index</text>
+    <text x="58" y="69" class="sans kv-v">
       <tspan fill="#e6edf3">{repos} repos</tspan><tspan fill="#484f58"> · </tspan><tspan fill="#2dd4bf">{total_contrib} contribs</tspan>
     </text>
-    <rect x="{cursor_x}" y="60" width="6.5" height="11" rx="1" fill="#2dd4bf" class="cursor"/>
+    <rect x="{cursor_x}" y="60" width="6" height="11" rx="1" fill="#2dd4bf" class="cursor"/>
   </g>
 
   <!-- Bottom footer strip -->
   <line x1="1" y1="172" x2="989" y2="172" stroke="#21262d"/>
-  <text x="28" y="198" class="mono foot">
-    <tspan fill="#8b949e">github.com/{login}</tspan><tspan fill="#3d444d">   /   </tspan><tspan fill="#8b949e">anantkaurav53@gmail.com</tspan>
+  <text x="28" y="198" class="sans foot">
+    <tspan fill="#8b949e">github.com/{login}</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#8b949e">anantkaurav53@gmail.com</tspan>
   </text>
-  <text x="962" y="198" text-anchor="end" class="mono eyebrow" fill="#484f58">SYSTEMS · OSS · AUTOMATION</text>
+  <text x="962" y="198" text-anchor="end" class="sans eyebrow" fill="#484f58">SYSTEMS · OSS · AUTOMATION</text>
 </svg>
 """
 
@@ -387,7 +387,7 @@ def render_stats_svg(stats: dict) -> str:
             f'  <g transform="translate(20, {y})">\n'
             f'    <g transform="translate(0, 1)">{icon}</g>\n'
             f'    <text x="20" y="10.5" class="sans label">{html.escape(label)}</text>\n'
-            f'    <text x="218" y="10.5" text-anchor="end" class="mono val">{html.escape(val)}</text>\n'
+            f'    <text x="218" y="10.5" text-anchor="end" class="sans val">{html.escape(val)}</text>\n'
             f'  </g>'
         )
 
@@ -407,7 +407,7 @@ def render_stats_svg(stats: dict) -> str:
                 f'  <g transform="translate(274, {ly})">\n'
                 f'    <circle cx="3.5" cy="4" r="3" fill="{lcol}"/>\n'
                 f'    <text x="12" y="7" class="sans lang-name">{lname}</text>\n'
-                f'    <text x="201" y="7" text-anchor="end" class="mono lang-pct">{lpct:.1f}%</text>\n'
+                f'    <text x="201" y="7" text-anchor="end" class="sans lang-pct">{lpct:.1f}%</text>\n'
                 f'    <rect x="0" y="14" width="201" height="2.5" rx="1.25" fill="#161b22"/>\n'
                 f'    <rect x="0" y="14" width="{fill_w}" height="2.5" rx="1.25" fill="{lcol}"/>\n'
                 f'  </g>'
@@ -423,14 +423,13 @@ def render_stats_svg(stats: dict) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" fill="none" role="img" aria-label="{name} GitHub Telemetry">
   <style>
-    .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
-    .mono {{ font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-variant-numeric: tabular-nums; }}
-    .eyebrow {{ font-size: 10px; font-weight: 600; letter-spacing: 1.2px; }}
-    .meta {{ font-size: 9.5px; font-weight: 500; letter-spacing: 0.9px; fill: #6e7681; }}
+    .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }}
+    .eyebrow {{ font-size: 10.5px; font-weight: 600; letter-spacing: 0.7px; }}
+    .meta {{ font-size: 10px; font-weight: 600; letter-spacing: 0.6px; fill: #6e7681; }}
     .label {{ font-size: 12.5px; font-weight: 500; fill: #8b949e; }}
-    .val {{ font-size: 12.5px; font-weight: 700; fill: #f0f6fc; }}
-    .lang-name {{ font-size: 11.5px; font-weight: 500; fill: #c9d1d9; }}
-    .lang-pct {{ font-size: 10.5px; font-weight: 500; fill: #8b949e; }}
+    .val {{ font-size: 13px; font-weight: 700; fill: #f0f6fc; }}
+    .lang-name {{ font-size: 12px; font-weight: 500; fill: #c9d1d9; }}
+    .lang-pct {{ font-size: 11px; font-weight: 500; fill: #8b949e; }}
   </style>
 
   <defs>
@@ -442,10 +441,10 @@ def render_stats_svg(stats: dict) -> str:
   <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="#0d1117" stroke="#30363d"/>
   <line x1="1" y1="36" x2="494" y2="36" stroke="#21262d"/>
 
-  <text x="20" y="22.5" class="mono eyebrow">
-    <tspan fill="#2dd4bf">01</tspan><tspan fill="#484f58"> // </tspan><tspan fill="#8b949e">TELEMETRY</tspan>
+  <text x="20" y="22.5" class="sans eyebrow">
+    <tspan fill="#2dd4bf">01</tspan><tspan fill="#484f58">  /  </tspan><tspan fill="#8b949e">TELEMETRY</tspan>
   </text>
-  <text x="475" y="22.5" text-anchor="end" class="mono meta">12M WINDOW</text>
+  <text x="475" y="22.5" text-anchor="end" class="sans meta">12M WINDOW</text>
 
   <!-- Left stats column -->
 {chr(10).join(row_svg)}
@@ -454,7 +453,7 @@ def render_stats_svg(stats: dict) -> str:
   <line x1="256" y1="48" x2="256" y2="167" stroke="#21262d"/>
 
   <!-- Right language breakdown -->
-  <text x="274" y="57" class="mono meta">TOP LANGUAGES</text>
+  <text x="274" y="57" class="sans meta">TOP LANGUAGES</text>
 {chr(10).join(lang_rows)}
 
   <!-- Bottom language spectrum -->
@@ -511,24 +510,23 @@ def render_streak_svg(stats: dict) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" fill="none" role="img" aria-label="{name} Contribution Pulse">
   <style>
-    .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
-    .mono {{ font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-variant-numeric: tabular-nums; }}
-    .eyebrow {{ font-size: 10px; font-weight: 600; letter-spacing: 1.2px; }}
-    .meta {{ font-size: 9.5px; font-weight: 500; letter-spacing: 0.9px; fill: #6e7681; }}
-    .big-num {{ font-size: 26px; font-weight: 700; letter-spacing: -0.6px; fill: #f0f6fc; }}
-    .curr-num {{ font-size: 28px; font-weight: 800; letter-spacing: -0.8px; fill: #2dd4bf; }}
-    .col-label {{ font-size: 11px; font-weight: 500; fill: #8b949e; }}
-    .col-label-active {{ font-size: 11px; font-weight: 600; fill: #c9d1d9; }}
-    .col-date {{ font-size: 9.5px; fill: #6e7681; }}
+    .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }}
+    .eyebrow {{ font-size: 10.5px; font-weight: 600; letter-spacing: 0.7px; }}
+    .meta {{ font-size: 10px; font-weight: 600; letter-spacing: 0.6px; fill: #6e7681; }}
+    .big-num {{ font-size: 27px; font-weight: 700; letter-spacing: -0.4px; fill: #f0f6fc; }}
+    .curr-num {{ font-size: 29px; font-weight: 700; letter-spacing: -0.4px; fill: #2dd4bf; }}
+    .col-label {{ font-size: 11.5px; font-weight: 500; fill: #8b949e; }}
+    .col-label-active {{ font-size: 11.5px; font-weight: 600; fill: #c9d1d9; }}
+    .col-date {{ font-size: 10.5px; font-weight: 400; fill: #6e7681; }}
   </style>
 
   <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="#0d1117" stroke="#30363d"/>
   <line x1="1" y1="36" x2="494" y2="36" stroke="#21262d"/>
 
-  <text x="20" y="22.5" class="mono eyebrow">
-    <tspan fill="#2dd4bf">02</tspan><tspan fill="#484f58"> // </tspan><tspan fill="#8b949e">CONTRIBUTION PULSE</tspan>
+  <text x="20" y="22.5" class="sans eyebrow">
+    <tspan fill="#2dd4bf">02</tspan><tspan fill="#484f58">  /  </tspan><tspan fill="#8b949e">CONTRIBUTION PULSE</tspan>
   </text>
-  <text x="475" y="22.5" text-anchor="end" class="mono meta">SINCE {created_label}</text>
+  <text x="475" y="22.5" text-anchor="end" class="sans meta">SINCE {created_label}</text>
 
   <!-- 3-Column Metrics -->
   <line x1="165" y1="48" x2="165" y2="114" stroke="#21262d"/>
@@ -536,29 +534,29 @@ def render_streak_svg(stats: dict) -> str:
 
   <!-- Column 1: Total -->
   <g transform="translate(82.5, 0)">
-    <text x="0" y="72" text-anchor="middle" class="mono big-num">{total}</text>
+    <text x="0" y="72" text-anchor="middle" class="sans big-num">{total}</text>
     <text x="0" y="92" text-anchor="middle" class="sans col-label">Total Contributions</text>
-    <text x="0" y="108" text-anchor="middle" class="mono col-date">{created_label.title()} – Present</text>
+    <text x="0" y="108" text-anchor="middle" class="sans col-date">{created_label.title()} – Present</text>
   </g>
 
   <!-- Column 2: Current Streak -->
   <g transform="translate(247.5, 0)">
-    <text x="0" y="73" text-anchor="middle" class="mono curr-num">{curr}<tspan font-size="14" font-weight="600" fill="#5eead4">d</tspan></text>
+    <text x="0" y="73" text-anchor="middle" class="sans curr-num">{curr}<tspan font-size="15" font-weight="600" fill="#5eead4">d</tspan></text>
     <text x="0" y="92" text-anchor="middle" class="sans col-label-active">Current Streak</text>
-    <text x="0" y="108" text-anchor="middle" class="mono col-date">{curr_range}</text>
+    <text x="0" y="108" text-anchor="middle" class="sans col-date">{curr_range}</text>
   </g>
 
   <!-- Column 3: Longest Streak -->
   <g transform="translate(412.5, 0)">
-    <text x="0" y="72" text-anchor="middle" class="mono big-num">{longest}<tspan font-size="14" font-weight="600" fill="#8b949e">d</tspan></text>
+    <text x="0" y="72" text-anchor="middle" class="sans big-num">{longest}<tspan font-size="15" font-weight="600" fill="#8b949e">d</tspan></text>
     <text x="0" y="92" text-anchor="middle" class="sans col-label">Longest Streak</text>
-    <text x="0" y="108" text-anchor="middle" class="mono col-date">{longest_range}</text>
+    <text x="0" y="108" text-anchor="middle" class="sans col-date">{longest_range}</text>
   </g>
 
   <!-- 112-Day Cadence Strip -->
   <line x1="20" y1="126" x2="475" y2="126" stroke="#21262d"/>
-  <text x="20" y="142" class="mono meta">16-WEEK CADENCE</text>
-  <text x="475" y="142" text-anchor="end" class="mono meta">PEAK {peak}/DAY</text>
+  <text x="20" y="142" class="sans meta">16-WEEK CADENCE</text>
+  <text x="475" y="142" text-anchor="end" class="sans meta">PEAK {peak}/DAY</text>
 
 {chr(10).join(bars)}
 </svg>
@@ -575,7 +573,8 @@ def main() -> None:
         ASSETS_DIR / "github-streak.svg": render_streak_svg(stats),
     }
     for path, content in outputs.items():
-        path.write_text(content, encoding="utf-8")
+        ET.fromstring(content)
+        path.write_text(content, encoding="utf-8", newline="\n")
         print(f"Generated {path.name}")
 
 

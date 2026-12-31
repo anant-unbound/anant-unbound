@@ -1,14 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="990" height="216" viewBox="0 0 990 216" fill="none" role="img" aria-label="Anant Kaurav (@anant-unbound)">
   <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
-    .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 1.5px; }
-    .title { font-size: 34px; font-weight: 700; letter-spacing: -0.9px; fill: #f0f6fc; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.7px; }
+    .title { font-size: 32px; font-weight: 700; letter-spacing: -0.4px; fill: #f0f6fc; }
     .subtitle { font-size: 14.5px; font-weight: 400; fill: #8b949e; }
-    .stack { font-size: 11.5px; font-weight: 500; fill: #c9d1d9; }
-    .kv-k { font-size: 11.5px; fill: #6e7681; }
-    .kv-v { font-size: 11.5px; fill: #c9d1d9; }
-    .foot { font-size: 11px; fill: #7d8590; }
+    .stack { font-size: 12.5px; font-weight: 500; fill: #c9d1d9; }
+    .kv-k { font-size: 11.5px; font-weight: 500; fill: #6e7681; }
+    .kv-v { font-size: 12px; font-weight: 500; fill: #c9d1d9; }
+    .foot { font-size: 12px; font-weight: 400; fill: #8b949e; }
     @keyframes pulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.3; }
@@ -36,12 +35,12 @@
 
   <!-- Top editorial bar -->
   <line x1="1" y1="42" x2="989" y2="42" stroke="#21262d"/>
-  <text x="28" y="25.5" class="mono eyebrow">
-    <tspan fill="#2dd4bf">00</tspan><tspan fill="#484f58"> // </tspan><tspan fill="#8b949e">ENGINEER PROFILE</tspan>
+  <text x="28" y="25.5" class="sans eyebrow">
+    <tspan fill="#2dd4bf">00</tspan><tspan fill="#484f58">  /  </tspan><tspan fill="#8b949e">ENGINEER PROFILE</tspan>
   </text>
 
   <g transform="translate(962, 25.5)">
-    <text x="-14" y="0" text-anchor="end" class="mono eyebrow" fill="#8b949e">@anant-unbound · BHOPAL, IN</text>
+    <text x="-14" y="0" text-anchor="end" class="sans eyebrow" fill="#8b949e">@anant-unbound · BHOPAL, IN</text>
     <circle cx="-3" cy="-3.5" r="3" fill="#2dd4bf" class="live-dot"/>
   </g>
 
@@ -49,35 +48,35 @@
   <text x="28" y="92" class="sans title">Anant Kaurav</text>
   <text x="28" y="119" class="sans subtitle">Building full-stack systems, developer tooling &amp; workflow automation.</text>
 
-  <text x="28" y="151" class="mono stack">
-    <tspan fill="#e6edf3">TypeScript</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Next.js</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Node.js</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">PostgreSQL</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Redis</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Python</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Linux</tspan>
+  <text x="28" y="151" class="sans stack">
+    <tspan fill="#e6edf3">TypeScript</tspan><tspan fill="#484f58">  ·  </tspan><tspan fill="#e6edf3">Next.js</tspan><tspan fill="#484f58">  ·  </tspan><tspan fill="#e6edf3">Node.js</tspan><tspan fill="#484f58">  ·  </tspan><tspan fill="#e6edf3">PostgreSQL</tspan><tspan fill="#484f58">  ·  </tspan><tspan fill="#e6edf3">Redis</tspan><tspan fill="#484f58">  ·  </tspan><tspan fill="#e6edf3">Python</tspan><tspan fill="#484f58">  ·  </tspan><tspan fill="#e6edf3">Linux</tspan>
   </text>
 
   <!-- Vertical separator -->
   <line x1="628" y1="58" x2="628" y2="158" stroke="#21262d"/>
 
-  <!-- Right terminal spec block -->
+  <!-- Right spec block -->
   <g transform="translate(654, 78)">
-    <text x="0" y="0" class="mono kv-k">edu</text>
-    <text x="64" y="0" class="mono kv-v">B.Tech CSE · VIT Bhopal '27</text>
+    <text x="0" y="0" class="sans kv-k">edu</text>
+    <text x="58" y="0" class="sans kv-v">B.Tech CSE · VIT Bhopal '27</text>
 
-    <text x="0" y="23" class="mono kv-k">env</text>
-    <text x="64" y="23" class="mono kv-v">Win11 + WSL2 · Neovim</text>
+    <text x="0" y="23" class="sans kv-k">env</text>
+    <text x="58" y="23" class="sans kv-v">Win11 + WSL2 · Neovim</text>
 
-    <text x="0" y="46" class="mono kv-k">infra</text>
-    <text x="64" y="46" class="mono kv-v">BullMQ · Docker · GraphQL</text>
+    <text x="0" y="46" class="sans kv-k">infra</text>
+    <text x="58" y="46" class="sans kv-v">BullMQ · Docker · GraphQL</text>
 
-    <text x="0" y="69" class="mono kv-k">index</text>
-    <text x="64" y="69" class="mono kv-v">
+    <text x="0" y="69" class="sans kv-k">index</text>
+    <text x="58" y="69" class="sans kv-v">
       <tspan fill="#e6edf3">13 repos</tspan><tspan fill="#484f58"> · </tspan><tspan fill="#2dd4bf">642 contribs</tspan>
     </text>
-    <rect x="229" y="60" width="6.5" height="11" rx="1" fill="#2dd4bf" class="cursor"/>
+    <rect x="210" y="60" width="6" height="11" rx="1" fill="#2dd4bf" class="cursor"/>
   </g>
 
   <!-- Bottom footer strip -->
   <line x1="1" y1="172" x2="989" y2="172" stroke="#21262d"/>
-  <text x="28" y="198" class="mono foot">
-    <tspan fill="#8b949e">github.com/anant-unbound</tspan><tspan fill="#3d444d">   /   </tspan><tspan fill="#8b949e">anantkaurav53@gmail.com</tspan>
+  <text x="28" y="198" class="sans foot">
+    <tspan fill="#8b949e">github.com/anant-unbound</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#8b949e">anantkaurav53@gmail.com</tspan>
   </text>
-  <text x="962" y="198" text-anchor="end" class="mono eyebrow" fill="#484f58">SYSTEMS · OSS · AUTOMATION</text>
+  <text x="962" y="198" text-anchor="end" class="sans eyebrow" fill="#484f58">SYSTEMS · OSS · AUTOMATION</text>
 </svg>
