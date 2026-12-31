@@ -69,7 +69,7 @@
 
     <text x="0" y="69" class="mono kv-k">index</text>
     <text x="64" y="69" class="mono kv-v">
-      <tspan fill="#e6edf3">13 repos</tspan><tspan fill="#484f58"> · </tspan><tspan fill="#2dd4bf">641 contribs</tspan>
+      <tspan fill="#e6edf3">13 repos</tspan><tspan fill="#484f58"> · </tspan><tspan fill="#2dd4bf">642 contribs</tspan>
     </text>
     <rect x="229" y="60" width="6.5" height="11" rx="1" fill="#2dd4bf" class="cursor"/>
   </g>
