@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="216" viewBox="0 0 990 216" fill="none" role="img" aria-label="Anant Kaurav (@anant-unbound)">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 1.5px; }
+    .title { font-size: 34px; font-weight: 700; letter-spacing: -0.9px; fill: #f0f6fc; }
+    .subtitle { font-size: 14.5px; font-weight: 400; fill: #8b949e; }
+    .stack { font-size: 11.5px; font-weight: 500; fill: #c9d1d9; }
+    .kv-k { font-size: 11.5px; fill: #6e7681; }
+    .kv-v { font-size: 11.5px; fill: #c9d1d9; }
+    .foot { font-size: 11px; fill: #7d8590; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .live-dot { animation: pulse 2.8s ease-in-out infinite; }
+    .cursor { animation: blink 1.15s steps(1, end) infinite; }
+  </style>
+
+  <defs>
+    <pattern id="micro-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.65" fill="#21262d" opacity="0.65"/>
+    </pattern>
+  </defs>
+
+  <!-- Base canvas -->
+  <rect x="0.5" y="0.5" width="989" height="215" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <rect x="1" y="42" width="988" height="130" fill="url(#micro-grid)" opacity="0.55"/>
+
+  <!-- Registration corner hairlines -->
+  <path d="M10 14h6M13 11v6M974 14h6M977 11v6M10 202h6M13 199v6M974 202h6M977 199v6" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Top editorial bar -->
+  <line x1="1" y1="42" x2="989" y2="42" stroke="#21262d"/>
+  <text x="28" y="25.5" class="mono eyebrow">
+    <tspan fill="#2dd4bf">00</tspan><tspan fill="#484f58"> // </tspan><tspan fill="#8b949e">ENGINEER PROFILE</tspan>
+  </text>
+
+  <g transform="translate(962, 25.5)">
+    <text x="-14" y="0" text-anchor="end" class="mono eyebrow" fill="#8b949e">@anant-unbound · BHOPAL, IN</text>
+    <circle cx="-3" cy="-3.5" r="3" fill="#2dd4bf" class="live-dot"/>
+  </g>
+
+  <!-- Main left editorial block -->
+  <text x="28" y="92" class="sans title">Anant Kaurav</text>
+  <text x="28" y="119" class="sans subtitle">Building full-stack systems, developer tooling &amp; workflow automation.</text>
+
+  <text x="28" y="151" class="mono stack">
+    <tspan fill="#e6edf3">TypeScript</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Next.js</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Node.js</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">PostgreSQL</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Redis</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Python</tspan><tspan fill="#3d444d">  ·  </tspan><tspan fill="#e6edf3">Linux</tspan>
+  </text>
+
+  <!-- Vertical separator -->
+  <line x1="628" y1="58" x2="628" y2="158" stroke="#21262d"/>
+
+  <!-- Right terminal spec block -->
+  <g transform="translate(654, 78)">
+    <text x="0" y="0" class="mono kv-k">edu</text>
+    <text x="64" y="0" class="mono kv-v">B.Tech CSE · VIT Bhopal '27</text>
+
+    <text x="0" y="23" class="mono kv-k">env</text>
+    <text x="64" y="23" class="mono kv-v">Win11 + WSL2 · Neovim</text>
+
+    <text x="0" y="46" class="mono kv-k">infra</text>
+    <text x="64" y="46" class="mono kv-v">BullMQ · Docker · GraphQL</text>
+
+    <text x="0" y="69" class="mono kv-k">index</text>
+    <text x="64" y="69" class="mono kv-v">
+      <tspan fill="#e6edf3">13 repos</tspan><tspan fill="#484f58"> · </tspan><tspan fill="#2dd4bf">641 contribs</tspan>
+    </text>
+    <rect x="229" y="60" width="6.5" height="11" rx="1" fill="#2dd4bf" class="cursor"/>
+  </g>
+
+  <!-- Bottom footer strip -->
+  <line x1="1" y1="172" x2="989" y2="172" stroke="#21262d"/>
+  <text x="28" y="198" class="mono foot">
+    <tspan fill="#8b949e">github.com/anant-unbound</tspan><tspan fill="#3d444d">   /   </tspan><tspan fill="#8b949e">anantkaurav53@gmail.com</tspan>
+  </text>
+  <text x="962" y="198" text-anchor="end" class="mono eyebrow" fill="#484f58">SYSTEMS · OSS · AUTOMATION</text>
+</svg>

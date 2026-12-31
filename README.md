@@ -1,25 +1,25 @@
 <p align="center">
-  <img src="./assets/banner.png" alt="Anant Kaurav — Full-Stack Software Engineer" width="100%" />
+  <img src="./assets/hero.svg" alt="Anant Kaurav — @anant-unbound" width="100%" />
 </p>
 
 <p align="left">
-  <a href="https://www.linkedin.com/in/anant-kaurav-83a6b1361/"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" height="34" /></a>
-  &nbsp;
-  <a href="https://leetcode.com/u/Anant53/"><img src="./assets/btn-leetcode.svg" alt="LeetCode" height="34" /></a>
-  &nbsp;
-  <!-- <a href="https://www.credly.com/badges/f179b397-37aa-4e5f-b365-aa1cce5d8b97"><img src="./assets/btn-sc900.svg" alt="Microsoft SC-900" height="34" /></a>
-  &nbsp; -->
-  <!-- <a href="mailto:anantkaurav53@gmail.com"><img src="./assets/btn-email.svg" alt="Email" height="34" /></a> -->
+  <a href="https://www.linkedin.com/in/anant-kaurav-83a6b1361/">LinkedIn</a>
+  &nbsp;·&nbsp;
+  <a href="https://leetcode.com/u/Anant53/">LeetCode</a>
+  &nbsp;·&nbsp;
+  <a href="mailto:anantkaurav53@gmail.com">anantkaurav53@gmail.com</a>
 </p>
 
-### About me
+### Selected Work
 
-- B.Tech in Computer Science & Engineering at **VIT Bhopal** (2023 – 2027)
-- Building full-stack applications with **Next.js, React, Node.js, PostgreSQL, MongoDB, Redis & BullMQ** <!-- - 🛠️ Technical Event Coordinator at **GDGC VIT Bhopal** · **Microsoft Certified (SC-900)** -->
-- Linux & Windows workflow automation enthusiast (**WSL2, Neovim, Bash, Docker**) & problem solver
+- **[URLume](https://github.com/anant-unbound/URLume)** — URL shortener & link analytics with Redis caching, BullMQ queues & QR export
+- **[MergeSage](https://github.com/anant-unbound/MergeSage)** — Local-first AI PR reviewer posting inline Gemini feedback on GitHub
+- **[Jagruk-Bharat](https://github.com/anant-unbound/Jagruk-Bharat)** — Community hazard reporting & live map built with Next.js, Leaflet & MongoDB
+- **[epub-readest-toolkit](https://github.com/anant-unbound/epub-readest-toolkit)** — Python pipeline for EPUB3 QA, dark-mode CSS hygiene & Readest sync
+- **[open-source-contributions](https://github.com/anant-unbound/open-source-contributions)** — Case studies & patches across `readest`, `bullmq`, `hono`, `typeorm` & `langfuse`
 
 ---
 
 <p align="center">
-  <img src="./assets/github-stats.svg" width="49.2%" alt="anant-unbound GitHub Stats" />&nbsp;<img src="https://streak-stats.demolab.com/?user=anant-unbound&background=0d1117&border=30363d&stroke=30363d&ring=2dd4bf&fire=2dd4bf&currStreakNum=c9d1d9&sideNums=c9d1d9&currStreakLabel=58a6ff&sideLabels=8b949e&dates=8b949e" width="49.2%" alt="anant-unbound GitHub Streak" />
+  <img src="./assets/github-stats.svg" width="49.2%" alt="anant-unbound GitHub Telemetry" />&nbsp;<img src="./assets/github-streak.svg" width="49.2%" alt="anant-unbound Contribution Pulse" />
 </p>
