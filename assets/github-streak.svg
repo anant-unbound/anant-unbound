@@ -24,16 +24,16 @@
 
   <!-- Column 1: Total -->
   <g transform="translate(82.5, 0)">
-    <text x="0" y="72" text-anchor="middle" class="sans big-num">645</text>
+    <text x="0" y="72" text-anchor="middle" class="sans big-num">650</text>
     <text x="0" y="92" text-anchor="middle" class="sans col-label">Total Contributions</text>
     <text x="0" y="108" text-anchor="middle" class="sans col-date">May 2025 – Present</text>
   </g>
 
   <!-- Column 2: Current Streak -->
   <g transform="translate(247.5, 0)">
-    <text x="0" y="73" text-anchor="middle" class="sans curr-num">4<tspan font-size="15" font-weight="600" fill="#5eead4">d</tspan></text>
+    <text x="0" y="73" text-anchor="middle" class="sans curr-num">5<tspan font-size="15" font-weight="600" fill="#5eead4">d</tspan></text>
     <text x="0" y="92" text-anchor="middle" class="sans col-label-active">Current Streak</text>
-    <text x="0" y="108" text-anchor="middle" class="sans col-date">Dec 28 – Dec 31</text>
+    <text x="0" y="108" text-anchor="middle" class="sans col-date">Dec 28, 2026 – Jan 1, 2027</text>
   </g>
 
   <!-- Column 3: Longest Streak -->
@@ -158,6 +158,6 @@
   <rect x="456.56" y="175.3" width="2.85" height="6.7" rx="1" fill="#0f3d38"/>
   <rect x="460.64" y="175.0" width="2.85" height="7.0" rx="1" fill="#0f3d38"/>
   <rect x="464.72" y="177.7" width="2.85" height="4.3" rx="1" fill="#0f3d38"/>
-  <rect x="468.80" y="174.0" width="2.85" height="8.0" rx="1" fill="#0f3d38"/>
-  <rect x="472.88" y="179.5" width="2.85" height="2.5" rx="1" fill="#161b22"/>
+  <rect x="468.80" y="173.7" width="2.85" height="8.3" rx="1" fill="#0f3d38"/>
+  <rect x="472.88" y="176.7" width="2.85" height="5.3" rx="1" fill="#0f3d38"/>
 </svg>
