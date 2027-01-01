@@ -297,9 +297,6 @@ def render_hero_svg(stats: dict) -> str:
   <rect x="0.5" y="0.5" width="989" height="215" rx="6" fill="#0d1117" stroke="#30363d"/>
   <rect x="1" y="42" width="988" height="130" fill="url(#micro-grid)" opacity="0.55"/>
 
-  <!-- Registration corner hairlines -->
-  <path d="M10 14h6M13 11v6M974 14h6M977 11v6M10 202h6M13 199v6M974 202h6M977 199v6" stroke="#30363d" stroke-width="1"/>
-
   <!-- Top editorial bar -->
   <line x1="1" y1="42" x2="989" y2="42" stroke="#21262d"/>
   <text x="28" y="25.5" class="sans eyebrow">
